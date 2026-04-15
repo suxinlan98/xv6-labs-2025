@@ -57,9 +57,51 @@ main(int argc, char *argv[])
   exit(0);
 }
 
+// 按照fmt参数所描述的格式打印data所指向的内存内容
+// format:c string
+// i: print the next 4 bytes of the data as a 32-bit integer, in decimal.
+// p: print the next 8 bytes of the data as a 64-bit integer, in hex.
+// h: print the next 2 bytes of the data as a 16-bit integer, in decimal.
+// c: print the next 1 byte of the data as an 8-bit ASCII character.
+// s: the next 8 bytes of the data contain a 64-bit pointer to a C string; print the string.
+// S: the rest of the data contains the bytes of a null-terminated C string; print the string.
+
+// 按字节输出
 void
 memdump(char *fmt, char *data)
 {
   // Your code here.
+    while(*fmt != '\0'){
+    if(*fmt == 'i'){
+      int val = *(int *)data;
+      printf("%d\n",val);
+      data += 4;
+    }
+    else if(*fmt == 'p'){
+      // printf("%.8x\n",*data); xv6是最底层简单的语言，只有%d, %x, %s这种功能
+      int val = *(uint64 *)data;
+      printf("%x\n",val);
+      data += 8;
+    }
+    else if(*fmt == 'h'){
+      int val = *(uint16 *)data;
+      printf("%d\n",val);
+      data += 2;
+    } 
+    else if(*fmt == 'c'){
+      printf("%c\n",*data);
+      data++;
+    }
+    else if(*fmt == 's'){
+      char *str_ptr = *(char **)data;
+      printf("%s\n",str_ptr);
+      data += 8;
+    }
+    else if(*fmt == 'S'){
+      printf("%s\n",data);
+      data += strlen(data) + 1;
+    }   
+    fmt++;
+  }
 
 }
